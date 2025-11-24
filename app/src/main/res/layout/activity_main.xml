@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- ================= HEADER GMAIL ================= -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#F44336"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:gravity="center_vertical">
+
+        <!-- Hamburger -->
+        <ImageView
+            android:id="@+id/imgMenu"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_menu_hamburger"
+            android:layout_centerVertical="true"
+            app:tint="@android:color/white" />
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/txtTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toEndOf="@id/imgMenu"
+            android:layout_marginStart="16dp"
+            android:text="Inbox"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"/>
+
+        <!-- Search -->
+        <ImageView
+            android:id="@+id/imgSearch"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_search_gmail"
+            app:tint="@android:color/white" />
+    </RelativeLayout>
+
+
+    <!-- ================= GRAY SELECTION BAR ================= -->
+
+
+    <!-- ================= LIST + FLOATING BUTTON ================= -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="#EEEEEE"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <!-- Circle + Check -->
+
+        <!-- Text -->
+        <ImageView
+            android:id="@+id/imgCheck"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_check_circle"
+            android:padding="6dp"
+            android:src="@drawable/ic_check_gray" />
+
+        <TextView
+            android:id="@+id/tvHint"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_toStartOf="@id/imgClose"
+            android:layout_toEndOf="@id/imgCheck"
+            android:maxLines="2"
+            android:text="Touch a sender image to select that conversation."
+            android:textColor="#424242"
+            android:textSize="14sp" />
+
+        <!-- Circle Close -->
+        <ImageView
+            android:id="@+id/imgClose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_close_circle"
+            android:padding="6dp"
+            android:src="@drawable/ic_close_white" />
+    </RelativeLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvEmails"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabCompose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="16dp"
+            android:src="@drawable/ic_edit_gmail"
+            app:backgroundTint="#F44336"
+            app:tint="@android:color/white"/>
+    </FrameLayout>
+
+</LinearLayout>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="72dp"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp"
+    android:background="#FFFFFF">
+
+    <!-- Vòng tròn chữ cái đầu -->
+    <TextView
+        android:id="@+id/tvCircle"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_centerVertical="true"
+        android:background="@drawable/circle_background"
+        android:gravity="center"
+        android:text="E"
+        android:textColor="@android:color/white"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <!-- Nhãn vàng bên phải vòng tròn (mô phỏng icon mũi tên vàng) -->
+    <View
+        android:id="@+id/viewLabel"
+        android:layout_width="10dp"
+        android:layout_height="18dp"
+        android:layout_toEndOf="@id/tvCircle"
+        android:layout_toRightOf="@id/tvCircle"
+        android:layout_marginStart="6dp"
+        android:layout_centerVertical="true"
+        android:background="#FFEB3B" />
+
+    <!-- Icon sao bên phải -->
+    <ImageView
+        android:id="@+id/imgStar"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="8dp"
+        android:layout_centerVertical="true"
+        android:src="@android:drawable/btn_star_big_off"
+        android:tint="#BDBDBD" />
+
+    <!-- Khối text (tên, giờ, subject, preview) -->
+    <LinearLayout
+        android:id="@+id/contentLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_toEndOf="@id/viewLabel"
+        android:layout_toRightOf="@id/viewLabel"
+        android:layout_toStartOf="@id/imgStar"
+        android:layout_toLeftOf="@id/imgStar"
+        android:layout_marginStart="8dp"
+        android:orientation="vertical">
+
+        <!-- Dòng 1: Sender + Time -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvSender"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Edurila.com"
+                android:textColor="#212121"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="12:34 PM"
+                android:textColor="#757575"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Subject -->
+        <TextView
+            android:id="@+id/tvSubject"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="$19 Only (First 10 spots) - Bestselling..."
+            android:textColor="#424242"
+            android:textSize="14sp"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <!-- Preview -->
+        <TextView
+            android:id="@+id/tvPreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Are you looking to learn Web Designing..."
+            android:textColor="#757575"
+            android:textSize="13sp"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+</RelativeLayout>
